@@ -122,7 +122,9 @@ def draw_maze(
 
 
 def main():
-    maze = get_maze(str(PROJECT_ROOT / "test_maze.txt"))
+    # Parse command line arguments for maze file
+    maze_path = sys.argv[1] if len(sys.argv) > 1 else None
+    maze = get_maze(maze_path)
     starts = maze.starts if maze.starts else maze.all_walkable_cells()
     start_index = 0
     algorithm_index = 0

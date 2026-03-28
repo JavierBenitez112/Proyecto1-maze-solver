@@ -20,9 +20,12 @@ def estimate_effective_branching(nodes_explored: int, depth: int) -> float:
     def series_sum(b: float) -> float:
         if abs(b - 1.0) < 1e-9:
             return float(depth + 1)
-        return (b ** (depth + 1) - 1.0) / (b - 1.0)
+        try:
+            return (b ** (depth + 1) - 1.0) / (b - 1.0)
+        except OverflowError:
+            return float('inf')
 
-    while series_sum(hi) < target and hi < 64.0:
+    while series_sum(hi) < target and hi < 10.0:
         hi *= 2.0
 
     for _ in range(60):
